@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Poppins', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffe6f0 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.heart-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle at 20% 40%, rgba(255,105,180,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: floatHearts 20s linear infinite;
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 2rem;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border: 2px solid rgba(255, 105, 180, 0.3);
+    position: relative;  /* Important for boundaries */
+    z-index: 2;
+}
+
+.valentine-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.question {
+    margin: 1rem 0;
+}
+
+.question h2 {
+    font-size: 1.5rem;
+    color: #ff6b8b;
+    margin-bottom: 0.5rem;
+}
+
+.big-question {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #b33b6b;
+    margin: 0.5rem 0;
+}
+
+.small-hint {
+    font-size: 0.9rem;
+    color: #aa7a8a;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* HEART TAP COUNTER */
+.heart-tapper {
+    text-align: center;
+    margin: 1.5rem 0 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #fff0f5, #ffe0e8);
+    border-radius: 1.5rem;
+}
+
+.tap-heart {
+    font-size: 4rem;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    display: inline-block;
+}
+
+.tap-heart:active {
+    transform: scale(0.9);
+}
+
+.tap-count {
+    margin-top: 0.5rem;
+    color: #ff6699;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* PASSWORD SECTION */
+.password-section {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #fff0f5;
+    border-radius: 1.5rem;
+    text-align: center;
+}
+
+.password-label {
+    color: #ff6699;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.magic-input {
+    padding: 0.8rem;
+    border-radius: 2rem;
+    border: 2px solid #ffb3c6;
+    width: 80%;
+    text-align: center;
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.magic-input:focus {
+    border-color: #ff3366;
+    box-shadow: 0 0 5px rgba(255,51,102,0.3);
+}
+
+.password-hint {
+    font-size: 0.8rem;
+    color: #aa7a8a;
+    font-style: italic;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 3rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.btn-yes {
+    background: #ff3366;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+}
+
+.btn-yes:active:not(:disabled) {
+    transform: scale(1.1);
+}
+
+.btn-yes:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #aaa;
+    box-shadow: none;
+}
+
+.btn-no {
+    background: #aaa;
+    color: white;
+    position: relative;
+}
+
+/* MEME CONTAINER */
+.meme-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.meme-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.joy-meme {
+    margin: 1rem 0;
+}
+
+.joy-meme img {
+    max-width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.final-message h2 {
+    font-size: 2rem;
+    color: #ff3366;
+    margin: 1rem 0;
+    animation: glow 1s ease infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 5px #ff3366; }
+    50% { text-shadow: 0 0 20px #ff6699; }
+}
+
+.sub-message {
+    font-size: 1.1rem;
+    color: #b33b6b;
+    margin-bottom: 1.5rem;
+}
+
+.reset-btn {
+    background: #ff3366;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.reset-btn:active {
+    transform: scale(0.95);
+}
+
+/* FULL SCREEN STORY */
+.fullscreen-story {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a0b12 0%, #2d1a24 50%, #1a0b12 100%);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.story-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.floating-hearts-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 20% 40%, rgba(255,105,180,0.15) 2px, transparent 2px);
+    background-size: 50px 50px;
+    animation: floatBg 20s linear infinite;
+}
+
+@keyframes floatBg {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50px); }
+}
+
+.story-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.story-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: pulse 1.5s ease infinite;
+}
+
+.story-message {
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: white;
+    margin-bottom: 2rem;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+.story-next-btn {
+    background: linear-gradient(135deg, #ff3366, #ff6699);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    box-shadow: 0 5px 20px rgba(255,51,102,0.4);
+}
+
+.story-next-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px rgba(255,51,102,0.6);
+}
+
+.story-next-btn:active {
+    transform: scale(0.95);
+}
+
+.btn-heart {
+    font-size: 1.2rem;
+    animation: heartbeat 0.8s ease infinite;
+    display: inline-block;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.story-progress {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+}
+
+.progress-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+    width: 25px;
+    border-radius: 10px;
+    background: #ff6699;
+    box-shadow: 0 0 10px #ff6699;
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+    .card {
+        padding: 1.5rem;
+    }
+    .big-question {
+        font-size: 1.4rem;
+    }
+    .btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 1rem;
+    }
+    .final-message h2 {
+        font-size: 1.3rem;
+    }
+    .story-message {
+        font-size: 1.3rem;
+        min-height: 100px;
+    }
+    .story-icon {
+        font-size: 3rem;
+    }
+    .story-next-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    .tap-heart {
+        font-size: 3rem;
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Do You Love Me?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- FULL SCREEN INTERACTIVE APOLOGY -->
+    <div class="fullscreen-story" id="storyScreen">
+        <div class="story-background">
+            <div class="floating-hearts-bg"></div>
+        </div>
+        
+        <div class="story-container">
+            <div class="story-icon">💔</div>
+            <div class="story-message" id="storyMessage">
+                I know I messed up...
+            </div>
+            <button class="story-next-btn" id="nextBtn">
+                Next
+                <span class="btn-heart">→</span>
+            </button>
+            <div class="story-progress">
+                <span class="progress-dot active" id="dot1"></span>
+                <span class="progress-dot" id="dot2"></span>
+                <span class="progress-dot" id="dot3"></span>
+                <span class="progress-dot" id="dot4"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="container" id="mainContainer" style="display: none;">
+        <div class="heart-bg"></div>
+        
+        <div class="card" id="mainCard">
+            <div class="valentine-icon">💗</div>
+            
+            <div class="question">
+                <h2>I need to know the truth...<br>My Queen</h2>
+                <p class="big-question">Do you love me?</p>
+                <p class="small-hint">Be honest... my heart is in your hands</p>
+            </div>
+
+            <!-- HEART TAP COUNTER -->
+            <div class="heart-tapper">
+                <div class="tap-heart" id="tapHeart">❤️</div>
+                <p class="tap-count" id="tapCount">Tap my heart</p>
+            </div>
+
+            <!-- PASSWORD SECTION -->
+            <div class="password-section">
+                <p class="password-label" id="passwordLabel">Type the magic word to unlock YES</p>
+                <input type="text" id="magicInput" class="magic-input" placeholder="Type something sweet..." autocomplete="off">
+                <p class="password-hint">Hint: it's my name or "love"</p>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-yes" id="yesBtn" disabled>YES, I love you</button>
+                <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEME CONTAINER -->
+    <div class="meme-container" id="memeContainer" style="display: none;">
+        <div class="meme-card">
+            <div class="joy-meme" id="joyMeme"></div>
+            <div class="final-message">
+                <h2>JESSE LOVES Queen</h2>
+                <p class="sub-message">My love, I'm so happy you love me too.<br>Quuen you make my whole world complete.</p>
+            </div>
+            <button class="reset-btn" id="resetBtn">One More Time</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
